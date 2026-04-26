@@ -1,10 +1,480 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-lang="en">
 <head>
-    <title>我的个人网站</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Liu Xuan academic homepage. AI for medical imaging, radiotherapy, and AI for Health." />
+  <title>Liu Xuan</title>
+  <style>
+    :root {
+      --text: #202420;
+      --muted: #5d675f;
+      --line: #dfe9e2;
+      --accent: #75b994;
+      --accent-soft: #edf8f1;
+      --max: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.62;
+      letter-spacing: 0;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: #267046;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #174b31;
+    }
+
+    .wrap {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 28px 22px 56px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 38px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .language-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .language-toggle button {
+      min-width: 44px;
+      min-height: 28px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .language-toggle button[aria-pressed="true"] {
+      color: var(--text);
+      background: #cfeedd;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 34px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+
+    .portrait {
+      width: 180px;
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      object-position: center top;
+      background: #f7faf8;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.15rem;
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    .role {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .slogan {
+      margin: -2px 0 14px;
+      color: #267046;
+      font-weight: 650;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 14px 0 0;
+    }
+
+    .links a {
+      white-space: nowrap;
+    }
+
+    section {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.22rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    li + li {
+      margin-top: 7px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .entry-title {
+      font-weight: 650;
+    }
+
+    .entry p {
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .publication {
+      margin-top: 16px;
+    }
+
+    .publication-title {
+      font-weight: 650;
+    }
+
+    .publication-meta {
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .note {
+      color: var(--muted);
+    }
+
+    .lang {
+      display: none !important;
+    }
+
+    html[data-lang="en"] .lang.en,
+    html[data-lang="zh"] .lang.zh {
+      display: revert !important;
+    }
+
+    html[data-lang="en"] .lang.en.inline,
+    html[data-lang="zh"] .lang.zh.inline {
+      display: inline !important;
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: 86vw;
+        padding: 22px 0 44px;
+      }
+
+      .top {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 30px;
+      }
+
+      .profile,
+      .entry {
+        grid-template-columns: 1fr;
+      }
+
+      .top,
+      .profile,
+      section {
+        max-width: 100%;
+      }
+
+      .profile > div,
+      section > * {
+        max-width: 20.5rem;
+      }
+
+      .portrait {
+        width: 150px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>你好，我的网站上线啦！</h1>
-    <p>这是我用 GitHub Pages 搭建的。</p>
+  <div class="wrap">
+    <header class="top">
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#about"><span class="lang en inline">About</span><span class="lang zh inline">简介</span></a>
+        <a href="#research"><span class="lang en inline">Research</span><span class="lang zh inline">研究</span></a>
+        <a href="#publications"><span class="lang en inline">Publications</span><span class="lang zh inline">论文</span></a>
+        <a href="#experience"><span class="lang en inline">Experience</span><span class="lang zh inline">经历</span></a>
+      </nav>
+      <div class="language-toggle" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="about" class="profile">
+        <img class="portrait" src="assets/me.jpg" alt="Liu Xuan" />
+        <div>
+          <h1>
+            <span class="lang en inline">Liu Xuan</span>
+            <span class="lang zh inline">刘旋</span>
+          </h1>
+          <p class="role">
+            <span class="lang en inline">Postdoctoral Fellow, Department of Health Technology and Informatics, The Hong Kong Polytechnic University</span>
+            <span class="lang zh inline">香港理工大学医疗科技与资讯学系博士后研究员</span>
+          </p>
+          <p class="slogan">Explore AI to Cure Cancer -- Right!</p>
+          <p>
+            <span class="lang en inline">I work on artificial intelligence for medical imaging and radiotherapy. My research centers on generative models, CT image reconstruction, metal artifact reduction, and AI-assisted cancer treatment workflows, with a broader interest in AI for Health.</span>
+            <span class="lang zh inline">我的研究关注医学影像与放射治疗中的人工智能方法，主要包括生成模型、CT 图像重建、金属伪影校正，以及面向癌症治疗流程的 AI 辅助方法；同时也对 AI for Health 的更广泛应用保持兴趣。</span>
+          </p>
+          <div class="links">
+            <a href="mailto:liuxuan99@foxmail.com">Email</a>
+            <a href="https://scholar.google.com.hk/citations?user=5JCra0sAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="https://github.com/DeepXuan" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="research">
+        <h2>
+          <span class="lang en inline">Research Interests</span>
+          <span class="lang zh inline">研究兴趣</span>
+        </h2>
+        <ul>
+          <li>
+            <span class="lang en inline">AI for radiotherapy and cancer treatment </span>
+            <span class="lang zh inline">面向放射治疗与癌症治疗的人工智能方法</span>
+          </li>
+          <li>
+            <span class="lang en inline">Deep learning and generative models</span>
+            <span class="lang zh inline">深度学习与生成模型</span>
+          </li>
+          <li>
+            <span class="lang en inline">Medical image reconstruction and enhancement</span>
+            <span class="lang zh inline">医学影像重建与增强</span>
+          </li>
+          <li>
+            <span class="lang en inline">AI for Health and translational clinical applications</span>
+            <span class="lang zh inline">AI for Health 及其临床转化应用</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="publications">
+        <h2>
+          <span class="lang en inline">Selected Publications</span>
+          <span class="lang zh inline">代表性论文</span>
+        </h2>
+
+        <div class="publication">
+          <div class="publication-title">Diffusion probabilistic priors for zero-shot low-dose CT image denoising</div>
+          <div class="publication-meta"><strong>Xuan Liu</strong>, Yaoqin Xie, Chenbin Liu, Jun Cheng, Songhui Diao, Shan Tan, Xiaokun Liang. <em>Medical Physics</em>, 2025, 52(1): 329-345. <a href="https://doi.org/10.1002/mp.17431" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+
+        <div class="publication">
+          <div class="publication-title">Unsupervised CT metal artifact reduction by plugging diffusion priors in dual domains</div>
+          <div class="publication-meta"><strong>Xuan Liu</strong>, Yaoqin Xie, Songhui Diao, Shan Tan, Xiaokun Liang. <em>IEEE Transactions on Medical Imaging</em>, 2024, 43(10): 3533-3545. <a href="https://doi.org/10.1109/TMI.2024.3351201" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+
+        <div class="publication">
+          <div class="publication-title">Learning low-dose CT degradation from unpaired data with flow-based model</div>
+          <div class="publication-meta"><strong>Xuan Liu</strong>, Xiaokun Liang, Lei Deng, Shan Tan, Yaoqin Xie. <em>Medical Physics</em>, 2022, 49(12): 7516-7530. <a href="https://doi.org/10.1002/mp.15886" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+
+        <div class="publication">
+          <div class="publication-title">A CT metal artifact reduction method driven by implicit neural representation and dual-domain regularization</div>
+          <div class="publication-meta"><strong>Xuan Liu</strong>, Yutong He, Yaoqin Xie, Shan Tan, Xiaokun Liang. <em>Medical Imaging 2025: Physics of Medical Imaging</em>, 13405: 965-970. <a href="https://doi.org/10.1117/12.3046430" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>
+          <span class="lang en inline">Experience</span>
+          <span class="lang zh inline">工作经历</span>
+        </h2>
+        <div class="entry">
+          <div class="date">Jul 2025 - Present</div>
+          <div>
+            <div class="entry-title">
+              <span class="lang en inline">Postdoctoral Fellow, The Hong Kong Polytechnic University</span>
+              <span class="lang zh inline">博士后研究员，香港理工大学</span>
+            </div>
+            <p>
+              <span class="lang en inline">Department of Health Technology and Informatics. Current work includes AI-driven radiotherapy automation and intelligent decision making in cancer treatment.</span>
+              <span class="lang zh inline">医疗科技与资讯学系。当前工作包括 AI 驱动的放疗自动化与癌症治疗中的智能决策。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Apr 2025 - Jun 2025</div>
+          <div>
+            <div class="entry-title">
+              <span class="lang en inline">Intern, Department of Radiation Oncology, Shenzhen Cancer Hospital, Chinese Academy of Medical Sciences</span>
+              <span class="lang zh inline">实习生，放射治疗科，中国医学科学院深圳肿瘤医院</span>
+            </div>
+            <p>
+              <span class="lang en inline">Clinical exposure to radiotherapy workflows, advanced treatment systems, and machine-specific quality assurance.</span>
+              <span class="lang zh inline">学习临床放疗流程、先进治疗系统与设备质控基础。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>
+          <span class="lang en inline">Education</span>
+          <span class="lang zh inline">教育背景</span>
+        </h2>
+        <div class="entry">
+          <div class="date">2019 - 2025</div>
+          <div>
+            <div class="entry-title">
+              <span class="lang en inline">Ph.D. in Control Science and Engineering, School of Artificial Intelligence and Automation, Huazhong University of Science and Technology</span>
+              <span class="lang zh inline">控制科学与工程博士，人工智能与自动化学院，华中科技大学</span>
+            </div>
+            <p>
+              <span class="lang en inline">Dissertation: Deep Learning-based CT Image Denoising and Reconstruction Algorithms with Limited Training Data.</span>
+              <span class="lang zh inline">博士论文：有限训练数据下基于深度学习的 CT 图像去噪与重建算法研究。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="date">2021 - 2025</div>
+          <div>
+            <div class="entry-title">
+              <span class="lang en inline">Visiting Ph.D. Student, Institute of
+                Biomedical and Health Engineering, Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences</span>
+              <span class="lang zh inline">访问学生，生物医学与健康工程研究所，中国科学院深圳先进技术研究院</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="date">2015 - 2019</div>
+          <div>
+            <div class="entry-title">
+              <span class="lang en inline">B.Eng. in Automation, School of Artificial Intelligence and Automation,Huazhong University of Science and Technology</span>
+              <span class="lang zh inline">工学学士，自动化专业，人工智能与自动化学院，华中科技大学</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>
+          <span class="lang en inline">Contact</span>
+          <span class="lang zh inline">联系</span>
+        </h2>
+        <p>
+          <a href="mailto:liuxuan99@foxmail.com">liuxuan99@foxmail.com</a>
+          <span class="note"> / Hong Kong SAR, China</span>
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll("[data-set-lang]");
+    const languageKey = "xuanHomepageLanguage";
+
+    function setLanguage(lang) {
+      root.dataset.lang = lang;
+      root.lang = lang === "zh" ? "zh-CN" : "en";
+      buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
+      });
+      try {
+        localStorage.setItem(languageKey, lang);
+      } catch (error) {
+        // localStorage may be blocked in strict browser settings.
+      }
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.setLang));
+    });
+
+    try {
+      const requested = new URLSearchParams(window.location.search).get("lang");
+      const saved = localStorage.getItem(languageKey);
+      if (requested === "zh" || requested === "en") {
+        setLanguage(requested);
+      } else if (saved === "zh" || saved === "en") {
+        setLanguage(saved);
+      } else {
+        setLanguage("en");
+      }
+    } catch (error) {
+      setLanguage("en");
+    }
+  </script>
 </body>
 </html>
